@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Guru Palace Restaurant | Authentic Indian Cuisine</title>
+
+  <meta name="description" content="Guru Palace Restaurant offers authentic Indian cuisine, online ordering, catering, reservations, and fresh traditional dishes." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #d97706;
+      --primary-dark: #92400e;
+      --secondary: #16a34a;
+      --dark: #111827;
+      --dark-soft: #1f2937;
+      --light: #fff7ed;
+      --white: #ffffff;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 20px 50px rgba(17, 24, 39, 0.12);
+      --radius: 22px;
+      --font-heading: "Playfair Display", serif;
+      --font-body: "Inter", sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--dark);
+      background: #fffaf3;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-small {
+      padding: 60px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-title span {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+
+    .section-title h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: 0.25s ease;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #ef4444);
+      color: var(--white);
+      box-shadow: 0 12px 24px rgba(217, 119, 6, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(217, 119, 6, 0.34);
+    }
+
+    .btn-dark {
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    .btn-dark:hover {
+      background: #000;
+      transform: translateY(-2px);
+    }
+
+    .btn-light {
+      background: var(--white);
+      color: var(--dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-light:hover {
+      background: var(--light);
+      transform: translateY(-2px);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--primary-dark);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--dark);
+      color: var(--white);
+      font-size: 0.86rem;
+      padding: 9px 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .topbar a {
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 250, 243, 0.86);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+    }
+
+    .nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      font-size: 1.25rem;
+    }
+
+    .logo-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: radial-gradient(circle at top left, #fbbf24, var(--primary), #7c2d12);
+      box-shadow: 0 14px 28px rgba(217,119,6,0.28);
+      font-size: 1.3rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-weight: 800;
+      font-size: 0.93rem;
+    }
+
+    .nav-links a {
+      color: var(--dark-soft);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.3rem;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 118px);
+      display: flex;
+      align-items: center;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(17,24,39,0.88), rgba(17,24,39,0.48), rgba(17,24,39,0.14)),
+        url("https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1800&q=85") center/cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 170px;
+      background: linear-gradient(transparent, #fffaf3);
+      z-index: -1;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      color: var(--white);
+      padding: 90px 0;
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(3rem, 8vw, 6.3rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin: 24px 0;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      max-width: 610px;
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 42px;
+      max-width: 680px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      color: #fde68a;
+    }
+
+    .stat span {
+      color: rgba(255,255,255,0.82);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Floating order */
+    .floating-order {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .floating-order .btn {
+      box-shadow: var(--shadow);
+    }
+
+    /* Feature Cards */
+    .features {
+      margin-top: -58px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 12px 35px rgba(17,24,39,0.08);
+    }
+
+    .feature-card .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: var(--light);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-images {
+      display: grid;
+      grid-template-columns: 1fr 0.76fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .about-images img {
+      border-radius: var(--radius);
+      height: 100%;
+      min-height: 420px;
+      object-fit: cover;
+      box-shadow: var(--shadow);
+    }
+
+    .about-images img:nth-child(2) {
+      min-height: 300px;
+      align-self: center;
+    }
+
+    .about-content span {
+      color: var(--primary);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.8rem;
+    }
+
+    .about-content h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      line-height: 1.05;
+      margin: 12px 0 18px;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .about-list {
+      display: grid;
+      gap: 14px;
+      margin: 24px 0 30px;
+    }
+
+    .about-list li {
+      list-style: none;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-weight: 700;
+    }
+
+    .about-list li::before {
+      content: "✓";
+      width: 25px;
+      height: 25px;
+      flex: 0 0 25px;
+      display: grid;
+      place-items: center;
+      background: #dcfce7;
+      color: #15803d;
+      border-radius: 50%;
+      font-weight: 900;
+    }
+
+    /* Menu */
+    .menu-section {
+      background:
+        radial-gradient(circle at top left, rgba(217,119,6,0.14), transparent 38%),
+        radial-gradient(circle at bottom right, rgba(22,163,74,0.10), transparent 35%),
+        #fff;
+    }
+
+    .menu-tools {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 260px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 15px 18px 15px 46px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      outline: none;
+      background: var(--white);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+    }
+
+    .search-box span {
+      position: absolute;
+      left: 17px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--white);
+      padding: 12px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--dark);
+      color: var(--white);
+      border-color: var(--dark);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .dish-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(17,24,39,0.08);
+      transition: 0.25s ease;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .dish-image {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dish-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.35s ease;
+    }
+
+    .dish-card:hover .dish-image img {
+      transform: scale(1.07);
+    }
+
+    .dish-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255,255,255,0.92);
+      color: var(--primary-dark);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 900;
+    }
+
+    .dish-body {
+      padding: 20px;
+    }
+
+    .dish-title-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .dish-title-row h3 {
+      font-size: 1.15rem;
+    }
+
+    .price {
+      color: var(--primary);
+      font-weight: 900;
+      font-size: 1.08rem;
+    }
+
+    .dish-body p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .dish-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .dish-meta span {
+      font-size: 0.76rem;
+      background: var(--light);
+      color: var(--primary-dark);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .dish-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .qty button {
+      border: none;
+      background: var(--white);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    /* CTA */
+    .cta {
+      background:
+        linear-gradient(90deg, rgba(17,24,39,0.88), rgba(17,24,39,0.58)),
+        url("https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1800&q=85") center/cover fixed;
+      color: var(--white);
+      border-radius: 36px;
+      overflow: hidden;
+      padding: 70px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .cta h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1.04;
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      color: rgba(255,255,255,0.82);
+      max-width: 680px;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Reservation */
+    .reservation-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .reservation-card,
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: 0 12px 35px rgba(17,24,39,0.08);
+    }
+
+    .info-card {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.90), rgba(255,255,255,0.96)),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80") center/cover;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .info-card h3,
+    .reservation-card h3 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .hours {
+      display: grid;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .hours div {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed rgba(17,24,39,0.2);
+      padding-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 900;
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      outline: none;
+      background: #fff;
+      transition: 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(217,119,6,0.13);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 105px;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1fr;
+      grid-auto-rows: 230px;
+      gap: 16px;
+    }
+
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(17,24,39,0.08);
+      position: relative;
+    }
+
+    .gallery-item.large {
+      grid-row: span 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.35s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-item::after {
+      content: "View";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      font-weight: 900;
+      background: rgba(17,24,39,0.34);
+      opacity: 0;
+      transition: 0.25s ease;
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    /* Reviews */
+    .reviews {
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    .reviews .section-title p {
+      color: rgba(255,255,255,0.72);
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .review-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .stars {
+      color: #fbbf24;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .review-card p {
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 20px;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), #ef4444);
+      color: var(--white);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: 0 12px 35px rgba(17,24,39,0.08);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border-radius: 15px;
+      background: var(--light);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .map {
+      border-radius: var(--radius);
+      min-height: 420px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 35px rgba(17,24,39,0.08);
+      background: #ddd;
+    }
+
+    .map iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      border: none;
+    }
+
+    /* Footer */
+    .footer {
+      background: #070b12;
+      color: var(--white);
+      padding: 70px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .footer h4 {
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+    }
+
+    .footer p,
+    .footer a {
+      color: rgba(255,255,255,0.72);
+      font-size: 0.95rem;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-links a:hover {
+      color: #fde68a;
+    }
+
+    .newsletter {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .newsletter input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 12px 14px;
+      outline: none;
+    }
+
+    .newsletter button {
+      padding-inline: 16px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: rgba(255,255,255,0.58);
+      font-size: 0.9rem;
+    }
+
+    /* Cart Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      width: min(560px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--white);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 26px;
+      animation: pop 0.2s ease;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.94);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+    }
+
+    .close-modal {
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      background: #f3f4f6;
+      font-size: 1.3rem;
+    }
+
+    .cart-items {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 1.25rem;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .empty-cart {
+      text-align: center;
+      color: var(--muted);
+      padding: 25px;
+      background: #f9fafb;
+      border-radius: 18px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(30px);
+      background: var(--dark);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 3000;
+      font-weight: 800;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1040px) {
+      .nav-links {
+        position: fixed;
+        inset: 78px 0 auto 0;
+        background: rgba(255,250,243,0.98);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+        transform: translateY(-120%);
+        transition: 0.25s ease;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.show {
+        transform: translateY(0);
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-actions .btn-light {
+        display: none;
+      }
+
+      .feature-grid,
+      .menu-grid,
+      .review-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid,
+      .reservation-grid,
+      .contact-grid,
+      .cta {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-actions {
+        justify-content: flex-start;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-content {
+        padding: 75px 0 120px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .features {
+        margin-top: -76px;
+      }
+
+      .feature-grid,
+      .menu-grid,
+      .review-grid,
+      .footer-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 240px;
+      }
+
+      .gallery-item.large {
+        grid-row: span 1;
+      }
+
+      .about-images {
+        grid-template-columns: 1fr;
+      }
+
+      .about-images img,
+      .about-images img:nth-child(2) {
+        min-height: 300px;
+      }
+
+      .cta {
+        padding: 36px 24px;
+        border-radius: 26px;
+      }
+
+      .nav {
+        height: 70px;
+      }
+
+      .logo span {
+        display: none;
+      }
+
+      .floating-order {
+        left: 14px;
+        right: 14px;
+      }
+
+      .floating-order .btn {
+        width: 100%;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>Open Daily: 11:00 AM - 10:00 PM</div>
+      <div>
+        Call: <a href="tel:+10000000000">+1 000 000 0000</a> |
+        <a href="#contact">Get Directions</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <a href="#home" class="logo">
+        <div class="logo-icon">ॐ</div>
+        <span>Guru Palace</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#reservation">Reservations</a>
+        <a href="#catering">Catering</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-light" onclick="openCart()">Cart <span id="cartCount">0</span></button>
+        <a href="#menu" class="btn btn-primary">Order Now</a>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="badge">🌶 Authentic Indian Cuisine</div>
+
+        <h1>Fresh Spices. Royal Taste. Modern Dining.</h1>
+
+        <p>
+          Experience flavorful curries, sizzling tandoori, fresh naan, biryanis, vegetarian favorites,
+          catering, and warm hospitality in a modern restaurant atmosphere.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#menu" class="btn btn-primary">View Menu</a>
+          <a href="#reservation" class="btn btn-light">Reserve a Table</a>
+          <a href="#contact" class="btn btn-dark">Get Directions</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>4.8★</strong>
+            <span>Customer Rating</span>
+          </div>
+          <div class="stat">
+            <strong>25+</strong>
+            <span>Signature Dishes</span>
+          </div>
+          <div class="stat">
+            <strong>Daily</strong>
+            <span>Fresh Ingredients</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Order Button -->
+  <div class="floating-order">
+    <button class="btn btn-primary" onclick="openCart()">🛒 View Cart - <span id="floatingCartCount">0</span></button>
+  </div>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="container">
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="icon">🍛</div>
+          <h3>Authentic Recipes</h3>
+          <p>Traditional Indian flavors made with fresh spices and quality ingredients.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">🚚</div>
+          <h3>Online Ordering</h3>
+          <p>Simple pickup and delivery ordering experience for your favorite meals.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">📅</div>
+          <h3>Easy Reservations</h3>
+          <p>Book your table online for family dinners, celebrations, or date nights.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon">🎉</div>
+          <h3>Catering Service</h3>
+          <p>Perfect Indian catering for weddings, parties, corporate events, and more.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container about-grid">
+      <div class="about-images">
+        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=85" alt="Indian curry">
+        <img src="https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=700&q=85" alt="Indian food">
+      </div>
+
+      <div class="about-content">
+        <span>About Guru Palace</span>
+        <h2>A Modern Place for Traditional Indian Dining</h2>
+
+        <p>
+          Guru Palace brings together the richness of Indian spices, family-style hospitality,
+          and a modern dining experience. Every dish is prepared with care to deliver bold,
+          balanced, and unforgettable flavor.
+        </p>
+
+        <p>
+          Whether you are dining in, ordering takeout, or planning a private event, our team is
+          ready to serve you with fresh food and friendly service.
+        </p>
+
+        <ul class="about-list">
+          <li>Fresh naan, biryani, curry, tandoori, and vegetarian dishes</li>
+          <li>Online ordering, table reservations, and catering inquiries</li>
+          <li>Mobile-friendly design with fast and easy navigation</li>
+        </ul>
+
+        <a href="#menu" class="btn btn-primary">Explore Our Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu" class="section menu-section">
+    <div class="container">
+      <div class="section-title">
+        <span>Our Menu</span>
+        <h2>Guest Favorites</h2>
+        <p>Browse popular Indian dishes. Search, filter, and add items to your cart for easy online ordering.</p>
+      </div>
+
+      <div class="menu-tools">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="menuSearch" placeholder="Search dishes..." />
+        </div>
+
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="chicken">Chicken</button>
+          <button class="filter-btn" data-filter="vegetarian">Vegetarian</button>
+          <button class="filter-btn" data-filter="tandoori">Tandoori</button>
+          <button class="filter-btn" data-filter="rice">Rice</button>
+        </div>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+
+        <article class="dish-card" data-category="chicken" data-name="butter chicken">
+          <div class="dish-image">
+            <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=85" alt="Butter Chicken">
+            <span class="dish-tag">Popular</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-title-row">
+              <h3>Butter Chicken</h3>
+              <div class="price">$16.99</div>
+            </div>
+            <p>Creamy tomato curry with tender chicken and aromatic Indian spices.</p>
+            <div class="dish-meta">
+              <span>Mild</span>
+              <span>Chef Special</span>
+            </div>
+            <div class="dish-actions">
+              <button class="btn btn-dark" onclick="addToCart('Butter Chicken', 16.99)">Add</button>
+              <div class="qty">🔥 Mild</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish-card" data-category="chicken" data-name="chicken tikka masala">
+          <div class="dish-image">
+            <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=85" alt="Chicken Tikka Masala">
+            <span class="dish-tag">Favorite</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-title-row">
+              <h3>Chicken Tikka Masala</h3>
+              <div class="price">$17.49</div>
+            </div>
+            <p>Grilled chicken simmered in a rich, creamy masala sauce.</p>
+            <div class="dish-meta">
+              <span>Medium</span>
+              <span>Gluten-Free</span>
+            </div>
+            <div class="dish-actions">
+              <button class="btn btn-dark" onclick="addToCart('Chicken Tikka Masala', 17.49)">Add</button>
+              <div class="qty">🌶 Medium</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish-card" data-category="vegetarian" data-name="paneer tikka">
+          <div class="dish-image">
+            <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=85" alt="Paneer Tikka">
+            <span class="dish-tag">Vegetarian</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-title-row">
+              <h3>Paneer Tikka</h3>
+              <div class="price">$14.99</div>
+            </div>
+            <p>Marinated paneer grilled with peppers, onions, and Indian spices.</p>
+            <div class="dish-meta">
+              <span>Vegetarian</span>
+              <span>Tandoori</span>
+            </div>
+            <div class="dish-actions">
+              <button class="btn btn-dark" onclick="addToCart('Paneer Tikka', 14.99)">Add</button>
+              <div class="qty">🌶 Medium</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish-card" data-category="rice" data-name="lamb biryani">
+          <div class="dish-image">
+            <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=900&q=85" alt="Lamb Biryani">
+            <span class="dish-tag">Signature</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-title-row">
+              <h3>Lamb Biryani</h3>
+              <div class="price">$18.99</div>
+            </div>
+            <p>Fragrant basmati rice cooked with lamb, saffron, herbs, and spices.</p>
+            <div class="dish-meta">
+              <span>Rice</span>
+              <span>Spiced</span>
+            </div>
+            <div class="dish-actions">
+              <button class="btn btn-dark" onclick="addToCart('Lamb Biryani', 18.99)">Add</button>
+              <div class="qty">🌶🌶 Spicy</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish-card" data-category="tandoori" data-name="tandoori mixed grill">
+          <div class="dish-image">
+            <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=85" alt="Tandoori Grill">
+            <span class="dish-tag">Tandoori</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-title-row">
+              <h3>Tandoori Mixed Grill</h3>
+              <div class="price">$22.99</div>
+            </div>
+            <p>A sizzling platter of marinated meats cooked in the tandoor oven.</p>
+            <div class="dish-meta">
+              <span>High Protein</span>
+              <span>Smoky</span>
+            </div>
+            <div class="dish-actions">
+              <button class="btn btn-dark" onclick="addToCart('Tandoori Mixed Grill', 22.99)">Add</button>
+              <div class="qty">🔥 Hot</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish-card" data-category="vegetarian" data-name="vegetable samosa">
+          <div class="dish-image">
+            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85" alt="Vegetable Samosa">
+            <span class="dish-tag">Starter</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-title-row">
+              <h3>Vegetable Samosa</h3>
+              <div class="price">$6.99</div>
+            </div>
+            <p>Crispy pastries stuffed with potatoes, peas, herbs, and spices.</p>
+            <div class="dish-meta">
+              <span>Vegetarian</span>
+              <span>Crispy</span>
+            </div>
+            <div class="dish-actions">
+              <button class="btn btn-dark" onclick="addToCart('Vegetable Samosa', 6.99)">Add</button>
+              <div class="qty">🥬 Veg</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Catering CTA -->
+  <section id="catering" class="section-small">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2>Catering for Weddings, Parties & Corporate Events</h2>
+          <p>
+            Bring authentic Indian flavor to your next celebration. Choose from customizable catering packages,
+            buffet options, vegetarian selections, desserts, drinks, and more.
+          </p>
+        </div>
+
+        <div class="cta-actions">
+          <a href="#reservation" class="btn btn-primary">Request Quote</a>
+          <a href="tel:+10000000000" class="btn btn-light">Call Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation -->
+  <section id="reservation" class="section">
+    <div class="container">
+      <div class="section-title">
+        <span>Book a Table</span>
+        <h2>Reservations Made Easy</h2>
+        <p>Reserve your table or send a catering inquiry using this simple form.</p>
+      </div>
+
+      <div class="reservation-grid">
+        <div class="info-card">
+          <h3>Visit Us Today</h3>
+          <p>Enjoy a relaxed dining experience with fresh food, friendly service, and authentic Indian flavor.</p>
+
+          <div class="hours">
+            <div><span>Monday - Thursday</span><span>11 AM - 10 PM</span></div>
+            <div><span>Friday - Saturday</span><span>11 AM - 11 PM</span></div>
+            <div><span>Sunday</span><span>12 PM - 10 PM</span></div>
+          </div>
+        </div>
+
+        <form class="reservation-card" onsubmit="submitReservation(event)">
+          <h3>Reserve / Inquire</h3>
+          <p style="color: var(--muted);">This is a demo form. Connect it to your backend, email, or CRM.</p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input required type="text" placeholder="Enter your name">
+            </div>
+
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input required type="tel" placeholder="Enter phone number">
+            </div>
+
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="Enter email">
+            </div>
+
+            <div class="form-group">
+              <label>Party Size</label>
+              <select required>
+                <option value="">Select guests</option>
+                <option>2 Guests</option>
+                <option>4 Guests</option>
+                <option>6 Guests</option>
+                <option>8+ Guests</option>
+                <option>Catering Event</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Date</label>
+              <input required type="date">
+            </div>
+
+            <div class="form-group">
+              <label>Time</label>
+              <input required type="time">
+            </div>
+
+            <div class="form-group full">
+              <label>Message</label>
+              <textarea placeholder="Special requests, catering details, allergies, etc."></textarea>
+            </div>
+
+            <div class="form-group full">
+              <button class="btn btn-primary" type="submit">Submit Request</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <div class="section-title">
+        <span>Gallery</span>
+        <h2>Food, Flavor & Atmosphere</h2>
+        <p>Showcase your best food photos, restaurant interior, events, and catering setups.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item large">
+          <img src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&w=900&q=85" alt="Restaurant">
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=85" alt="Indian food">
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=900&q=85" alt="Indian dish">
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=85" alt="Spices">
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85" alt="Samosa">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section reviews">
+    <div class="container">
+      <div class="section-title">
+        <span>Reviews</span>
+        <h2>What Customers Say</h2>
+        <p>Replace these demo reviews with real Google reviews or testimonials.</p>
+      </div>
+
+      <div class="review-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>“Amazing Indian food, beautiful atmosphere, and very friendly staff. The butter chicken was excellent.”</p>
+          <div class="review-author">
+            <div class="avatar">A</div>
+            <span>Amanda R.</span>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>“Great service and delicious biryani. The website makes ordering so simple and quick.”</p>
+          <div class="review-author">
+            <div class="avatar">M</div>
+            <span>Michael S.</span>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>“We used their catering for an event and everyone loved the food. Highly recommended.”</p>
+          <div class="review-author">
+            <div class="avatar">P</div>
+            <span>Priya K.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-title">
+        <span>Contact</span>
+        <h2>Find Us</h2>
+        <p>Add your real address, phone number, Google Map, and social media links here.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Address</h4>
+              <p>123 Restaurant Street, Your City, State 00000</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <p><a href="tel:+10000000000">+1 000 000 0000</a></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p><a href="mailto:info@gurupalace.com">info@gurupalace.com</a></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">🌐</div>
+            <div>
+              <h4>Social</h4>
+              <p>Facebook | Instagram | Google Reviews</p>
+            </div>
+          </div>
+
+          <a href="https://www.google.com/maps" target="_blank" class="btn btn-primary">Open Google Maps</a>
+        </div>
+
+        <div class="map">
+          <iframe
+            loading="lazy"
+            allowfullscreen
+            src="https://www.google.com/maps?q=New%20York%20Indian%20Restaurant&output=embed">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="logo" style="margin-bottom: 16px;">
+            <div class="logo-icon">ॐ</div>
+            <span>Guru Palace</span>
+          </a>
+          <p>
+            Authentic Indian cuisine with modern service, online ordering, reservations,
+            and catering for special occasions.
+          </p>
+
+          <form class="newsletter" onsubmit="subscribeNewsletter(event)">
+            <input type="email" placeholder="Your email" required>
+            <button class="btn btn-primary" type="submit">Join</button>
+          </form>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#reservation">Reservations</a>
+            <a href="#catering">Catering</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Services</h4>
+          <div class="footer-links">
+            <a href="#menu">Online Ordering</a>
+            <a href="#reservation">Table Booking</a>
+            <a href="#catering">Event Catering</a>
+            <a href="#contact">Private Parties</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Hours</h4>
+          <p>Mon - Thu: 11 AM - 10 PM</p>
+          <p>Fri - Sat: 11 AM - 11 PM</p>
+          <p>Sun: 12 PM - 10 PM</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© <span id="year"></span> Guru Palace Restaurant. All rights reserved.</div>
+        <div>Designed as a modern one-file restaurant website.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Your Order</h3>
+        <button class="close-modal" onclick="closeCart()">×</button>
+      </div>
+
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+
+      <div style="display: grid; gap: 12px;">
+        <button class="btn btn-primary" onclick="checkout()">Checkout</button>
+        <button class="btn btn-light" onclick="clearCart()">Clear Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Item added</div>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const dishCards = document.querySelectorAll(".dish-card");
+    const menuSearch = document.getElementById("menuSearch");
+
+    const cartModal = document.getElementById("cartModal");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const cartCountEl = document.getElementById("cartCount");
+    const floatingCartCountEl = document.getElementById("floatingCartCount");
+    const toast = document.getElementById("toast");
+
+    let cart = [];
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+      menuToggle.textContent = navLinks.classList.contains("show") ? "×" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        filterMenu();
+      });
+    });
+
+    menuSearch.addEventListener("input", filterMenu);
+
+    function filterMenu() {
+      const activeFilter = document.querySelector(".filter-btn.active").dataset.filter;
+      const searchTerm = menuSearch.value.toLowerCase().trim();
+
+      dishCards.forEach(card => {
+        const category = card.dataset.category;
+        const name = card.dataset.name;
+
+        const matchesFilter = activeFilter === "all" || category === activeFilter;
+        const matchesSearch = name.includes(searchTerm);
+
+        card.style.display = matchesFilter && matchesSearch ? "block" : "none";
+      });
+    }
+
+    function addToCart(name, price) {
+      const existingItem = cart.find(item => item.name === name);
+
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({
+          name,
+          price,
+          quantity: 1
+        });
+      }
+
+      updateCart();
+      showToast(`${name} added to cart`);
+    }
+
+    function updateCart() {
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCountEl.textContent = totalItems;
+      floatingCartCountEl.textContent = totalItems;
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = `<div class="empty-cart">Your cart is empty.</div>`;
+      } else {
+        cartItemsEl.innerHTML = cart.map((item, index) => `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong>
+              <div style="color: var(--muted); font-size: 0.9rem;">
+                $${item.price.toFixed(2)} × ${item.quantity}
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <button class="filter-btn" onclick="decreaseQty(${index})">-</button>
+              <strong>${item.quantity}</strong>
+              <button class="filter-btn" onclick="increaseQty(${index})">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      cartTotalEl.textContent = `$${total.toFixed(2)}`;
+    }
+
+    function increaseQty(index) {
+      cart[index].quantity += 1;
+      updateCart();
+    }
+
+    function decreaseQty(index) {
+      cart[index].quantity -= 1;
+
+      if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+      }
+
+      updateCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCart();
+      showToast("Cart cleared");
+    }
+
+    function openCart() {
+      updateCart();
+      cartModal.classList.add("show");
+    }
+
+    function closeCart() {
+      cartModal.classList.remove("show");
+    }
+
+    cartModal.addEventListener("click", event => {
+      if (event.target === cartModal) {
+        closeCart();
+      }
+    });
+
+    function checkout() {
+      if (cart.length === 0) {
+        showToast("Please add items first");
+        return;
+      }
+
+      alert("Checkout demo. Connect this button to Stripe, Square, Toast, Clover, WooCommerce, or your online ordering system.");
+    }
+
+    function submitReservation(event) {
+      event.preventDefault();
+      showToast("Request submitted successfully");
+      event.target.reset();
+    }
+
+    function subscribeNewsletter(event) {
+      event.preventDefault();
+      showToast("Thank you for subscribing");
+      event.target.reset();
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2300);
+    }
+
+    updateCart();
+  </script>
+
+</body>
+</html>
